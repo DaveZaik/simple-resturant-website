@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Gourmet Breakfast</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .order-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), #1a1a1a;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .order-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .order-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+        
+        .products-section {
+            background: white;
+        }
+        
+        .order-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            color: #333;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #d4af37;
+            color: #000;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), #2a2a2a;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .add-to-cart-btn {
+            padding: 0.8rem 1.5rem;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #c4a027;
+            transform: scale(1.05);
+        }
+        
+        .cart-sidebar {
+            background: #f5f5f5;
+            padding: 2rem;
+            border-radius: 10px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .cart-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-price {
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .qty-btn {
+            width: 25px;
+            height: 25px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .cart-item-remove {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            border-top: 2px solid #ddd;
+            padding-top: 1.5rem;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        .delivery-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .delivery-section h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: #c4a027;
+            transform: translateY(-2px);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">GOURMET BREAKFAST</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="menu.html">MENU</a></li>
+                <li><a href="order.html" class="active">ORDER</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="order-hero">
+        <h1>ORDER ONLINE</h1>
+        <p>Choose Your Favorites & We'll Deliver</p>
+    </section>
+
+    <div class="order-container">
+        <div class="products-section">
+            <div class="order-filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Items</button>
+                <button class="filter-btn" onclick="filterProducts('breakfast')">Breakfast</button>
+                <button class="filter-btn" onclick="filterProducts('lunch')">Lunch</button>
+                <button class="filter-btn" onclick="filterProducts('beverages')">Beverages</button>
+                <button class="filter-btn" onclick="filterProducts('desserts')">Desserts</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <div class="cart-sidebar">
+            <h2 class="cart-title">Your Order</h2>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <p>Your cart is empty</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Add items to get started</p>
+                </div>
+            </div>
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="delivery-section">
+                    <h4>Delivery Options</h4>
+                    <div class="delivery-option">
+                        <input type="radio" name="delivery" value="pickup" checked>
+                        <label>Pickup - Free</label>
+                    </div>
+                    <div class="delivery-option">
+                        <input type="radio" name="delivery" value="delivery">
+                        <label>Delivery - $5.99</label>
+                    </div>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CONTACT US</h3>
+                <p>📍 123 Breakfast Avenue, Food District</p>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>✉️ hello@gourmetbreakfast.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>OPENING HOURS</h3>
+                <p>Monday - Friday: 7AM - 9PM</p>
+                <p>Saturday - Sunday: 8AM - 10PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>FOLLOW US</h3>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gourmet Breakfast. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product data
+        const products = [
+            { id: 1, name: "Belgian Waffles", price: 12.99, category: "breakfast", description: "Golden crispy waffles with berries" },
+            { id: 2, name: "Eggs Benedict", price: 14.99, category: "breakfast", description: "Poached eggs with hollandaise" },
+            { id: 3, name: "Avocado Toast", price: 11.99, category: "breakfast", description: "Smashed avocado on sourdough" },
+            { id: 4, name: "Pancake Stack", price: 10.99, category: "breakfast", description: "Fluffy buttermilk pancakes" },
+            { id: 5, name: "Breakfast Burrito", price: 13.99, category: "breakfast", description: "Scrambled eggs and bacon wrap" },
+            { id: 6, name: "Salmon Bagel", price: 15.99, category: "breakfast", description: "Smoked salmon and cream cheese" },
+            { id: 7, name: "Gourmet Burger", price: 16.99, category: "lunch", description: "Premium beef with aged cheddar" },
+            { id: 8, name: "Caesar Salad", price: 13.99, category: "lunch", description: "Crisp romaine with grilled chicken" },
+            { id: 9, name: "Club Sandwich", price: 14.99, category: "lunch", description: "Triple-decker classic" },
+            { id: 10, name: "Pasta Carbonara", price: 15.99, category: "lunch", description: "Creamy pasta with bacon" },
+            { id: 11, name: "Fresh Coffee", price: 3.99, category: "beverages", description: "Premium blend, hot or iced" },
+            { id: 12, name: "Cappuccino", price: 4.99, category: "beverages", description: "Rich espresso with steamed milk" },
+            { id: 13, name: "Orange Juice", price: 5.99, category: "beverages", description: "Freshly squeezed oranges" },
+            { id: 14, name: "Smoothie Bowl", price: 8.99, category: "beverages", description: "Blended berries with toppings" },
+            { id: 15, name: "Chocolate Cake", price: 7.99, category: "desserts", description: "Rich chocolate layer cake" },
+            { id: 16, name: "Cheesecake", price: 8.99, category: "desserts", description: "New York style with berries" },
+            { id: 17, name: "Apple Pie", price: 6.99, category: "desserts", description: "Homemade with vanilla ice cream" },
+            { id: 18, name: "Tiramisu", price: 8.99, category: "desserts", description: "Italian classic dessert" }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Load products
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-footer">
+                            <span class="product-price">$${product.price.toFixed(2)}</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadProducts();
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><p style="font-size: 0.9rem; margin-top: 0.5rem;">Add items to get started</p></div>';
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            cartSummary.style.display = 'block';
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        <div class="cart-item-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+                </div>
+            `).join('');
+            
+            updateTotal();
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Update total
+        function updateTotal() {
+            const deliveryFee = document.querySelector('input[name="delivery"]:checked').value === 'delivery' ? 5.99 : 0;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + deliveryFee;
+            document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Thank you for your order! Redirecting to checkout...');
+            // Here you would normally redirect to a checkout page
+        }
+
+        // Listen for delivery option changes
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'delivery') {
+                updateTotal();
+            }
+        });
+
+        // Initialize
+        loadProducts();
+    </script>
+</body>
+</html>

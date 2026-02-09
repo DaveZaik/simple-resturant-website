@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Gourmet Breakfast</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), #1a1a1a;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .about-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), #2a2a2a;
+            border-radius: 10px;
+        }
+        
+        .values-section {
+            background: #f5f5f5;
+            padding: 5rem 2rem;
+        }
+        
+        .values-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .location-section {
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        
+        .location-info {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: #f5f5f5;
+            padding: 3rem;
+            border-radius: 10px;
+        }
+        
+        .location-info h3 {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+        }
+        
+        .location-info p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">GOURMET BREAKFAST</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html" class="active">ABOUT</a></li>
+                <li><a href="menu.html">MENU</a></li>
+                <li><a href="order.html">ORDER</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <h1>ABOUT US</h1>
+        <p>Discover Our Story & Passion for Excellence</p>
+    </section>
+
+    <section class="about-content">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>OUR STORY</h2>
+                <p>
+                    Gourmet Breakfast began over 20 years ago with a simple mission: to serve the finest 
+                    breakfast experience in the city. What started as a small family-owned café has grown 
+                    into a beloved culinary destination.
+                </p>
+                <p>
+                    Our founder, inspired by traditional recipes and modern culinary techniques, created 
+                    a menu that celebrates the art of breakfast. Every dish tells a story of passion, 
+                    quality, and dedication to the craft.
+                </p>
+            </div>
+            <div class="about-image"></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image"></div>
+            <div class="about-text">
+                <h2>WHAT TO EXPECT</h2>
+                <p>
+                    When you visit Gourmet Breakfast, expect an experience that engages all your senses. 
+                    From the aroma of freshly brewed coffee to the sizzle of perfectly prepared dishes, 
+                    every moment is crafted for your enjoyment.
+                </p>
+                <p>
+                    Our warm and welcoming atmosphere, combined with attentive service and exceptional 
+                    cuisine, ensures that every visit becomes a memorable occasion. Whether you're joining 
+                    us for a quick bite or a leisurely brunch, we're committed to making your experience 
+                    extraordinary.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">OUR VALUES</h2>
+            <p class="section-text">The principles that guide everything we do</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>QUALITY FIRST</h3>
+                <p>
+                    We source only the finest ingredients from local farms and trusted suppliers. 
+                    Quality is never compromised in our kitchen.
+                </p>
+            </div>
+            <div class="value-card">
+                <h3>AUTHENTIC FLAVORS</h3>
+                <p>
+                    Every recipe is crafted with care, honoring traditional techniques while embracing 
+                    innovative culinary approaches.
+                </p>
+            </div>
+            <div class="value-card">
+                <h3>COMMUNITY FOCUS</h3>
+                <p>
+                    We believe in supporting our local community and creating a space where everyone 
+                    feels welcome and valued.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <div class="container">
+            <h2 class="section-title">FIND US</h2>
+            <div class="location-info">
+                <h3>LOCATION</h3>
+                <p>📍 123 Breakfast Avenue<br>Food District, City Center</p>
+                <p>🚗 Free parking available</p>
+                <p>🚇 2 minutes from Central Station</p>
+                <h3 style="margin-top: 2rem;">HOURS</h3>
+                <p>Monday - Friday: 7:00 AM - 9:00 PM</p>
+                <p>Saturday - Sunday: 8:00 AM - 10:00 PM</p>
+            </div>
+            <a href="order.html" class="btn-primary">Order Now</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CONTACT US</h3>
+                <p>📍 123 Breakfast Avenue, Food District</p>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>✉️ hello@gourmetbreakfast.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>OPENING HOURS</h3>
+                <p>Monday - Friday: 7AM - 9PM</p>
+                <p>Saturday - Sunday: 8AM - 10PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>FOLLOW US</h3>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gourmet Breakfast. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
